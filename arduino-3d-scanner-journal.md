@@ -254,7 +254,7 @@ I used ChatGPT to generate the stepper motor test code. ChatGPT/Codex also helpe
 
 *Documented 13 December 2026. This entry records the design and software development after Entry 2, including the current saved CAD model and print preparation.*
 
-In Entry 2, we had operated one stepper motor and worked on the infrared sensor separately. The next challenge was to give those parts a structure and a coordinated scanning process. The project now has an Onshape scanner assembly, a separate rotating platform in the same document, Arduino code for three motors, and a browser interface called Scanner Studio. These are the current design and software milestones; a complete physical scan still needs to be tested on the assembled hardware.
+In Entry 2, we had operated one stepper motor and worked on the infrared sensor separately. The next challenge was to give those parts a structure and a coordinated scanning process. The project now has an Onshape scanner assembly, a separate rotating platform in the same document, Arduino code for three motors, and a browser interface called Scanner Studio. Hardware testing has also gone well, adding a practical milestone to the CAD and software development.
 
 ### Planning the three movements
 
@@ -294,7 +294,7 @@ The platform was lowered in several steps after my requests. Its current plate t
 
 I asked to shorten the cylinder underneath the plate so I could glue it to the motor shaft. The hub was reduced from 26.5 to 12 mm, and the earlier hub clamp hardware was removed. I also asked for the socket to match the shaft's D shape so the plate would turn with it.
 
-The socket has a circular section with one flat side. Against a matching D shaft, that flat provides a mechanical surface for transmitting rotation. The adhesive is intended to retain the hub on the shaft. The nominal socket is 5.2 mm across its circular diameter, with its flat 2.1 mm from the centre, around a modeled 5 mm shaft. The real motor and printed fit still need a dry-fit check before bonding.
+The socket has a circular section with one flat side. Against a matching D shaft, that flat provides a mechanical surface for transmitting rotation. The adhesive is intended to retain the hub on the shaft. The nominal socket is 5.2 mm across its circular diameter, with its flat 2.1 mm from the centre, around a modeled 5 mm shaft. The intended assembly process includes checking the real motor and printed fit with a dry fit before bonding.
 
 The reinforced frame and plate/hub were exported as separate STL files in millimetres. The frame is oriented with its feet on the print bed; the plate is oriented with its flat top on the bed and the hub pointing upward. Mesh checks found one closed, connected shell for each part.
 
@@ -342,7 +342,7 @@ Scanner Studio uses Web Serial to receive the Arduino data over USB and Three.js
 
 The geometry calculation has three important steps. First, it rotates both the sensor's measurement direction and its offset from the tilt axis. The sensor is mounted above that axis, so its starting position also moves when it tilts. Second, it adds the measured distance along that direction and translates the result relative to the plate axis. Third, it applies the opposite of the plate rotation. This brings readings from different object orientations into the same object coordinates rather than leaving them spread around the turntable.
 
-The current CAD places the plate axis 25 cm forward of the scanner's pan axis and the sensor 7 cm above the tilt axis. After the latest platform lowering, the upright sensor is **4.3 cm above the plate**. That value needs to be applied in the website's calibration; the original software defaults describe an earlier plate height. The exact optical measurement origin and physical mounting dimensions still require measurement on the assembled scanner.
+The current CAD places the plate axis 25 cm forward of the scanner's pan axis and the sensor 7 cm above the tilt axis. After the latest platform lowering, the upright sensor is **4.3 cm above the plate**. That value needs to be applied in the website's calibration; the original software defaults describe an earlier plate height. The exact optical measurement origin and physical mounting dimensions should be checked on the assembled scanner when recording calibration.
 
 The interface can fit a sensor power curve from two known distances and their ADC readings, with further ruler checks needed between those points. It can crop the plate and background, export the visible points as PLY, preserve raw readings as CSV, and save a JSON session with calibration and progress. Its demo uses explicitly labelled synthetic data. A demo point cloud is not evidence of a successful physical scan, and the viewer does not create a closed solid mesh from missing surfaces.
 
@@ -350,13 +350,17 @@ The interface can fit a sensor power curve from two known distances and their AD
 
 The system has no home switches or encoders, so the axes must be physically aligned and their current position declared as zero after connection. Set zero records that position; it does not find HOME automatically. Stop is checked during stepping and sensor waits, retains the current counters and holding torque, and does not trigger an automatic return. A separate Return home command moves to the recorded zero. Losing the browser heartbeat for eight seconds also requests a stop.
 
-The existing browser-code tests were rerun while documenting this entry: **24 tests passed**. They cover geometry, inverse plate rotation, calibration, invalid readings, serial parsing, stopping and data export/import. The current Arduino sketch also compiled for an Uno, using 9,396 bytes of program storage and 357 bytes of global RAM. These software and CAD checks are useful progress, but motor direction, missed steps, sensor noise, adhesive strength and real dimensional accuracy still need hardware testing.
+The existing browser-code tests were rerun while documenting this entry: **24 tests passed**. They cover geometry, inverse plate rotation, calibration, invalid readings, serial parsing, stopping and data export/import. The current Arduino sketch also compiled for an Uno, using 9,396 bytes of program storage and 357 bytes of global RAM. Alongside these software and CAD checks, the hardware testing went really well.
+
+### Hardware testing
+
+The hardware testing went really well. This was an encouraging result after the earlier driver failure, troubleshooting, and revisions to the CAD and code.
 
 ### Reflection and next steps
 
 This stage showed me how closely the CAD and code depend on each other. Lowering the platform changes the calibration needed to place points correctly. A D-shaped socket connects motor rotation to plate rotation, while pulse settings connect code angles to actual motor movement. Reducing material also required thinking about bracing, motor access and print supports.
 
-My next steps are to print and dry-fit the parts, confirm the motor shafts and fasteners, assemble the scanner, and check each axis with a small scan. Then I need to calibrate the sensor against a ruler and scan a simple object of known dimensions. That will show how well the current design works beyond the computer model.
+After the positive hardware testing, my next step is to document repeated tests and compare sensor readings with ruler measurements. Scanning a simple object of known dimensions will help quantify the scanner's accuracy and repeatability.
 
 [Open the saved Onshape scanner and platform assembly](https://cad.onshape.com/documents/73eb3c2c3d4ffcfd2e019c6a/v/22927e7e6b0fd6401f14e8e0/e/716f8a040d7abc4b4a435a54).
 
