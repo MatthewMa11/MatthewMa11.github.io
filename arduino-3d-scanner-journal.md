@@ -352,6 +352,12 @@ The system has no home switches or encoders, so the axes must be physically alig
 
 The existing browser-code tests were rerun while documenting this entry: **24 tests passed**. They cover geometry, inverse plate rotation, calibration, invalid readings, serial parsing, stopping and data export/import. The current Arduino sketch also compiled for an Uno, using 9,396 bytes of program storage and 357 bytes of global RAM. Alongside these software and CAD checks, the hardware testing went really well.
 
+### Final product
+
+![Our completed 3D scanner with its yellow printed frame, rotating platform holding a blue object, white sensor carrier, and side-mounted control electronics](/assets/arduino-3d-scanner/entry-3/final-product.jpg)
+
+*Our final assembled 3D scanner and rotating platform. The photo shows the printed frame, motor mounts, sensor carrier, control electronics and wiring, with a blue object on the plate for testing.*
+
 ### Hardware testing
 
 The hardware testing went really well. This was an encouraging result after the earlier driver failure, troubleshooting, and revisions to the CAD and code.
