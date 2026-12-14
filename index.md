@@ -44,3 +44,7 @@ I hope to continue learning new things and exploring technology in the future.
 2. [Arduino 3D Scanner — Innovator Journal](https://MatthewMa11.github.io/arduino-3d-scanner-journal/) — Entry 1: a spinning 2D scanner using an Arduino Uno and SG90 servo.
 3. [Geometry Dash My Version — Development Journal](https://MatthewMa11.github.io/geometry-dash-game/) — Geometry Dash style browser game with five levels, a double jump, code explanations and weekly goals.
 4. [Fight the Landlord Controller — Development Journal](https://MatthewMa11.github.io/fight-the-landlord-journal/) — Arduino joystick controller, playable card game, AI use, code explanations and troubleshooting.
+
+## Reading Journal
+
+[You call that corporate power?](/corporate-power-reading-journal/) — What the East India Company can teach us about AI and accountability.
