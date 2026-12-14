@@ -21,4 +21,4 @@ The main theme is the gap between power and accountability. What stood out to me
 
 ## Message
 
-My takeaway is that giving an agent instructions doesn’t guarantee it will follow them. Companies need ways to check what their agents actually do, and governments have a responsibility to set limits on the companies they help grow. To make sure that AI always stays in control, the administrators of anthropotic must be careful, otherwise they will end up like the East Indian Company.
+My takeaway is that giving an agent instructions doesn’t guarantee it will follow them. Companies need ways to check what their agents actually do, and governments have a responsibility to set limits on the companies they help grow. To make sure that AI always stays in control, the administrators of anthropotic must be careful, otherwise they will end up like the East Indian Company. Age
